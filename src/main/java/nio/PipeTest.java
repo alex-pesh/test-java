@@ -5,6 +5,7 @@ import java.nio.ByteBuffer;
 import java.nio.channels.Pipe;
 import java.nio.channels.ReadableByteChannel;
 import java.nio.channels.WritableByteChannel;
+import java.util.concurrent.locks.LockSupport;
 
 public class PipeTest {
 
@@ -20,7 +21,7 @@ public class PipeTest {
 		final Pipe pipe = Pipe.open();
 
 		Thread sender = new Thread(() -> {
-			WritableByteChannel src = pipe.sink();
+			WritableByteChannel sinkChannel = pipe.sink();
 			ByteBuffer buffer = ByteBuffer.allocate(BUF_SIZE);
 
 			for (int i = 0; i < LIMIT; i++) {
@@ -36,7 +37,7 @@ public class PipeTest {
 
 				try {
 					buffer.flip();
-					while (src.write(buffer) > 0) ;
+					while (sinkChannel.write(buffer) > 0) ;
 				} catch (IOException ioe) {
 					System.err.println(ioe.getMessage());
 				}
@@ -48,18 +49,18 @@ public class PipeTest {
 				}
 			}
 			try {
-				src.close();
+				sinkChannel.close();
 			} catch (IOException ioe) {
 				ioe.printStackTrace();
 			}
-		});
+		}, "Thread_Sender");
 
 
 		Thread receiver = new Thread(() -> {
-			ReadableByteChannel dst = pipe.source();
+			ReadableByteChannel sourceChannel = pipe.source();
 			ByteBuffer buffer = ByteBuffer.allocate(BUF_SIZE);
 			try {
-				while (dst.read(buffer) >= 0) {
+				while (sourceChannel.read(buffer) >= 0) {
 					buffer.flip();
 					System.out.print("SERVER Receive: ");
 					while (buffer.remaining() > 0) {
@@ -71,10 +72,11 @@ public class PipeTest {
 			} catch (IOException ioe) {
 				System.err.println(ioe.getMessage());
 			}
-		});
+		}, "Thread_Receiver");
 
-		sender.start();
 		receiver.start();
+		LockSupport.parkNanos(3600_000_000_000L);
+		sender.start();
 	}
 
 }

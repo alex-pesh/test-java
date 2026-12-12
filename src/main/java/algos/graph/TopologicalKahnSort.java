@@ -41,7 +41,9 @@ public class TopologicalKahnSort {
 			}
 
 			deps.replaceAll((key, set) -> {
-				return set.stream().filter(value -> !result.contains(value)).collect(Collectors.toSet());
+				return set.stream()
+						.filter(value -> !result.contains(value))
+						.collect(Collectors.toSet());
 			});
 		}
 

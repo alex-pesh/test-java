@@ -1,4 +1,4 @@
-package core;
+package concurrency;
 
 import java.util.List;
 import java.util.concurrent.Callable;
