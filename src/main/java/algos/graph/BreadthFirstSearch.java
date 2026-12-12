@@ -2,7 +2,6 @@ package algos.graph;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class BreadthFirstSearch {

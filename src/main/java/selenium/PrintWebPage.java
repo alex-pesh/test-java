@@ -1,20 +1,10 @@
 package selenium;
 
 import org.openqa.selenium.Cookie;
-import org.openqa.selenium.Pdf;
-import org.openqa.selenium.PrintsPage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
-import org.openqa.selenium.firefox.FirefoxProfile;
-import org.openqa.selenium.print.PrintOptions;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.sql.Driver;
-import java.util.Base64;
 
 public class PrintWebPage {
 

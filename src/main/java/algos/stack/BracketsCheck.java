@@ -2,8 +2,6 @@ package algos.stack;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 
 /**

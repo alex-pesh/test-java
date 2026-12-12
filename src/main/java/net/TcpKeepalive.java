@@ -1,6 +1,7 @@
 package net;
 
-import com.sun.jna.*;
+import com.sun.jna.Library;
+import com.sun.jna.Native;
 import com.sun.jna.ptr.IntByReference;
 
 import java.lang.reflect.Field;

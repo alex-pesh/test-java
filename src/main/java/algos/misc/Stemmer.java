@@ -1,6 +1,9 @@
 package algos.misc;
 
-import java.io.*;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStreamReader;
 
 /**
  * https://tartarus.org/martin/PorterStemmer/java.txt

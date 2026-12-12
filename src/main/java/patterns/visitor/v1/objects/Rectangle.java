@@ -1,7 +1,5 @@
 package patterns.visitor.v1.objects;
 
-import patterns.visitor.v1.Visitor;
-
 public class Rectangle extends Shape {
 	protected int width, height;
 

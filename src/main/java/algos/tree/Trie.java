@@ -1,7 +1,5 @@
 package algos.tree;
 
-import org.openjdk.jol.vm.VM;
-
 public class Trie {
 	private Node root;
 

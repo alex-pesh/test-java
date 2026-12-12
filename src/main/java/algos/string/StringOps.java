@@ -1,7 +1,5 @@
 package algos.string;
 
-import java.nio.charset.Charset;
-
 public class StringOps {
 
 	public static void main(String[] args) {
